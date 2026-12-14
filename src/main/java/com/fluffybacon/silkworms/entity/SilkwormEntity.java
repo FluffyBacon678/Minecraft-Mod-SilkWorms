@@ -45,6 +45,7 @@ import java.util.List;
 import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.ServerWorldAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeKeys;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -98,11 +99,14 @@ public class SilkwormEntity extends AnimalEntity {
 				.add(EntityAttributes.MOVEMENT_SPEED, SilkwormsBalance.SILKWORM_MOVEMENT_SPEED);
 	}
 
-	/** Natural spawn placement: never in fluid, then either a lush-cave spot
-	 * (moss underfoot or lush flora beside/above — no light requirement) or
-	 * the original lit-surface rule for forests. */
+	/** Keep the existing ground and light rules within lush caves. */
 	public static boolean canSpawn(EntityType<SilkwormEntity> type, ServerWorldAccess world,
 			SpawnReason reason, BlockPos pos, Random random) {
+		// Check each pack member's actual position, including at biome borders.
+		if ((reason == SpawnReason.NATURAL || reason == SpawnReason.CHUNK_GENERATION)
+				&& !world.getBiome(pos).matchesKey(BiomeKeys.LUSH_CAVES)) {
+			return false;
+		}
 		if (!world.getFluidState(pos).isEmpty()) {
 			return false; // never spawn in water/lava
 		}

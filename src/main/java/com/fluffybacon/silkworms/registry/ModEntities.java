@@ -18,7 +18,6 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.tag.BiomeTags;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.biome.BiomeKeys;
 import net.minecraft.world.Heightmap;
@@ -67,13 +66,6 @@ public final class ModEntities {
 		// Natural spawns (AMBIENT pool matches the worm's spawn group).
 		// Registered once at startup, so the config toggle needs a restart.
 		if (SilkwormsConfig.get().naturalSilkwormSpawning) {
-			// Modest surface spawns in forest biomes.
-			BiomeModifications.addSpawn(
-					BiomeSelectors.tag(BiomeTags.IS_FOREST),
-					SpawnGroup.AMBIENT, SILKWORM,
-					SilkwormsBalance.SILKWORM_SPAWN_WEIGHT,
-					SilkwormsBalance.SILKWORM_MIN_GROUP_SIZE,
-					SilkwormsBalance.SILKWORM_MAX_GROUP_SIZE);
 			// Discoverable little colonies in lush caves (moss/azalea/vines).
 			BiomeModifications.addSpawn(
 					BiomeSelectors.includeByKey(BiomeKeys.LUSH_CAVES),

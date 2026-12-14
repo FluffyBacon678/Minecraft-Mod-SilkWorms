@@ -39,9 +39,6 @@ public final class SilkwormsBalance {
 	public static final float SILK_MOTH_HEIGHT = 0.45F;
 
 	// --- Natural spawning (silkworm only) ---
-	public static final int SILKWORM_SPAWN_WEIGHT = 8;
-	public static final int SILKWORM_MIN_GROUP_SIZE = 1;
-	public static final int SILKWORM_MAX_GROUP_SIZE = 3;
 	// Lush-cave colonies (v0.5.7): conservative weight, small packs of 2-5.
 	public static final int SILKWORM_LUSH_SPAWN_WEIGHT = 15;
 	public static final int SILKWORM_LUSH_MIN_GROUP = 2;

@@ -16,12 +16,12 @@ Raise tiny silkworms into elegant silk moths — then tame one and fly it.
 - **Silk Moth** – an elegant cream-and-tan flyer with layered eye-spot wings.
   Wild moths live out a natural lifespan; tamed ones are forever.
 
-## Features (v0.6.0 Survival Beta)
+## Features (v2.0.0-beta.1)
 
 - **Full lifecycle** with persistent timers, colour-variant inheritance
   (worm → cocoon) and hanging pupation under leaves and ceilings.
-- **Natural spawning**: forest surfaces, plus discoverable little colonies in
-  **lush caves** (packs of 2–5 on the moss — never in water).
+- Silkworms spawn naturally only in **lush caves**. Look for groups of 2–5
+  on moss or near cave plants. They never spawn in water.
 - **Silkworm Bucket**: carry up to 5 worms in one bucket; it remembers each
   worm's colour and releases them one at a time.
 - **Tameable companion**: feed a moth cherry leaves ×3. Tamed moths grow to

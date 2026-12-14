@@ -1,4 +1,4 @@
-# Silkworms — Release Test Checklist (v0.6.0 Survival Beta)
+# Silkworms — Release Test Checklist (v2.0.0-beta.1)
 
 Automated gates (run per release):
 - [ ] `./gradlew build` — BUILD SUCCESSFUL
@@ -43,9 +43,12 @@ Automated gates (run per release):
 - [ ] AI paused while ridden; resumes on dismount; rider sits on harness
 
 ## Natural spawning
-- [ ] Forest surface worms (uncommon)
+- [ ] No new natural worms in forests, even on moss or next to azaleas
+- [ ] At a lush cave boundary, each natural spawn is inside the lush caves biome
 - [ ] Lush caves: packs ~2–5 on moss/near azalea/cave vines; none in water
-- [ ] `naturalSilkwormSpawning=false` (+ restart) stops both
+- [ ] `naturalSilkwormSpawning=false` (+ restart) stops natural cave spawns
+- [ ] Previously saved forest worms survive reload. Eggs, buckets and
+      `/summon` still work outside lush caves.
 
 ## Config
 - [ ] Mod Menu gear opens screen; sliders persist to `config/silkworms.json`

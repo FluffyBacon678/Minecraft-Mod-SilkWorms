@@ -1,5 +1,11 @@
 # Silkworms Changelog
 
+## v2.0.0-beta.1
+- Silkworms now spawn naturally only in lush caves. Existing worms can
+  still live anywhere, and you can still release them from buckets or
+  use spawn eggs and commands in any biome.
+- Cave spawn rates, group sizes and moth visuals are unchanged from v0.6.0.
+
 ## v0.6.0 — Survival Beta
 - Release-prep milestone on the v0.5.8 feature baseline: refreshed README,
   Modrinth page draft, release test checklist, media shot list and GitHub

@@ -18,8 +18,8 @@ graze grass *vegetation* (never grass blocks — your builds are safe), spin
 hanging cocoons under leaves, and hatch into elegant cream-and-tan silk
 moths with layered eye-spot wings.
 
-Find them in **forests**, or discover little colonies living on the moss in
-**lush caves**.
+Silkworms spawn naturally only in **lush caves**. Look for small colonies
+on moss or near cave vines.
 
 ### 🎨 Eight natural colour morphs
 
