@@ -53,6 +53,25 @@ public final class SilkwormsBalance {
 	/** Give up seeking after this many ticks and pupate on the ground (60s). */
 	public static final int HANG_SEEK_TIMEOUT = 1200;
 
+	// Silk flecks and ambient cues use the published 0.10 timing.
+	public static final int SILKWORM_TRAIL_INTERVAL = 8;
+	public static final int SILKWORM_TRAIL_INTERVAL_IDLE = 14;
+	public static final double SILKWORM_TRAIL_BEHIND = 0.25;
+	public static final double SILKWORM_TRAIL_HEIGHT = 0.12;
+	public static final double SILKWORM_TRAIL_MIN_SPEED_SQ = 0.0004;
+	public static final int SILKWORM_AMBIENT_MIN_DELAY = 300;
+	public static final int SILK_MOTH_AMBIENT_MIN_DELAY = 170;
+	public static final float MOTH_VOICE_JITTER_FRACTION = 0.5F;
+	public static final int MOTH_FLUTTER_MIN_INTERVAL = 100;
+	public static final int MOTH_FLUTTER_JITTER = 80;
+	public static final float MOTH_FLUTTER_VOLUME = 0.03F;
+	public static final int MOTH_WINGDUST_MIN_INTERVAL = 18;
+	public static final int MOTH_WINGDUST_JITTER = 16;
+	public static final float COCOON_HATCH_VOLUME = 0.35F;
+	public static final float TAME_SUCCESS_VOLUME = 0.4F;
+	public static final float SILKWORM_NIBBLE_VOLUME = 0.12F;
+	public static final float COCOON_FORM_VOLUME = 0.3F;
+
 	// --- Silkworm bucket (v0.4) ---
 	/** Worms one bucket can carry. */
 	public static final int SILKWORM_BUCKET_CAPACITY = 5;
@@ -80,6 +99,10 @@ public final class SilkwormsBalance {
 	/** Mounted flight aims this many degrees above the rider's exact look
 	 * pitch, so glancing slightly down no longer causes unwanted descent. */
 	public static final float MOUNT_PITCH_OFFSET_DEGREES = 8.0F;
+	/** v0.10 cruise speed and the fraction of the remaining change applied each tick. */
+	public static final float MOUNT_CRUISE_MAX_MULTIPLIER = 1.6F;
+	public static final float MOUNT_CRUISE_RAMP_UP = 0.04F;
+	public static final float MOUNT_CRUISE_RAMP_DOWN = 0.06F;
 
 	// --- Follow polish (v0.5.3) ---
 	/** Follow speed for tamed moths while their owner is riding another moth. */
@@ -93,11 +116,21 @@ public final class SilkwormsBalance {
 	// --- Silk moth taming / companion (v0.3) ---
 	/** Cherry-leaves feedings needed to tame a moth. */
 	public static final int MOTH_TAME_FEEDS = 3;
-	public static final double MOTH_TAMED_MAX_HEALTH = 12.0;
+	public static final double MOTH_TAMED_MAX_HEALTH = 16.0;
+	public static final double MOTH_TEMPT_SPEED = 1.1;
+	public static final float MOTH_LOW_HEALTH_FRACTION = 0.2F;
+	public static final double MOTH_DEFEND_RANGE = 16.0;
+	public static final double MOTH_RETREAT_SCAN_RANGE = 12.0;
+	public static final double MOTH_RETREAT_SPEED = 1.6;
+	public static final int MOTH_RETREAT_DISTANCE = 12;
+	public static final double MOTH_ATTACK_REACH_BONUS = 1.0;
 	public static final double MOTH_ATTACK_DAMAGE = 2.0;
-	/** Follow starts beyond this distance, stops inside the inner one. */
-	public static final double FOLLOW_START_DISTANCE = 6.0;
-	public static final double FOLLOW_STOP_DISTANCE = 3.5;
+	/** Tamed moths drift around this radius, leaving space for the owner to move. */
+	public static final double COMPANION_RADIUS = 5.0;
+	public static final double COMPANION_PERSONAL_SPACE = 3.25;
+	public static final double FOLLOW_START_DISTANCE = 7.0;
+	/** Stay within feeding reach when the owner shows cherry leaves. */
+	public static final double FEEDING_DISTANCE = 1.9;
 	/** Beyond this the moth flies at catch-up speed. */
 	public static final double CATCHUP_DISTANCE = 14.0;
 	public static final double FOLLOW_SPEED = 1.15;
@@ -108,7 +141,14 @@ public final class SilkwormsBalance {
 	/** Wild/idle flight stays within this height above the local surface. */
 	public static final int WANDER_MAX_HEIGHT_ABOVE_GROUND = 6;
 	/** Resting: roughly once per this many idle checks; rest length in ticks. */
-	public static final int REST_CHANCE = 300;
-	public static final int REST_MIN_TICKS = 100;
-	public static final int REST_MAX_TICKS = 220;
+	public static final int WANDER_START_CHANCE = 16;
+	public static final int REST_CHANCE = 220;
+	public static final int REST_MIN_TICKS = 150;
+	public static final int REST_MAX_TICKS = 330;
+	public static final int MOTH_WANDER_START_CHANCE_DAY = 110;
+	public static final int MOTH_REST_CHANCE_DAY = 30;
+	public static final int MOTH_REST_DAY_MULTIPLIER = 3;
+	public static final double MOTH_FOLLOW_START_DISTANCE_DAY = 18.0;
+	public static final double MOTH_FOLLOW_STOP_DISTANCE_DAY = 11.0;
+	public static final double MOTH_WING_ACTIVE_SPEED_SQ = 0.0009;
 }

@@ -4,6 +4,8 @@ import com.fluffybacon.silkworms.registry.ModComponents;
 import com.fluffybacon.silkworms.command.SilkwormsCommands;
 import com.fluffybacon.silkworms.registry.ModEntities;
 import com.fluffybacon.silkworms.registry.ModItems;
+import com.fluffybacon.silkworms.registry.ModScreenHandlers;
+import com.fluffybacon.silkworms.registry.ModSounds;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
@@ -28,6 +30,8 @@ public class Silkworms implements ModInitializer {
 		ModComponents.register(); // before items: bucket settings reference it
 		ModEntities.register();
 		ModItems.register();
+		ModSounds.register();
+		ModScreenHandlers.register();
 		SilkwormsCommands.register();
 		LOGGER.info("Silkworms lifecycle mod initialized.");
 	}
