@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "silkworms",
 	"version": "${version}",
-	"name": "Silkworms",
-	"description": "A gentle, vanilla-friendly life cycle: Silkworm -> Cocoon -> Silk Moth.",
+	"name": "Silkworms & Moths",
+	"description": "Find silkworms in lush caves, raise them into silk moths and take to the skies with a tamed companion.",
 	"authors": [
 		"FluffyBacon"
 	],
