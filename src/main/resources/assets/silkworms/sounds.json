@@ -1,0 +1,44 @@
+{
+	"entity.silkworm.ambient": {
+		"subtitle": "subtitles.silkworms.silkworm_ambient",
+		"sounds": [
+			{ "name": "silkworms:silkworm_ambient_1", "volume": 1.0 },
+			{ "name": "silkworms:silkworm_ambient_2", "volume": 1.0 },
+			{ "name": "silkworms:silkworm_ambient_3", "volume": 1.0 }
+		]
+	},
+	"entity.silkworm.hurt": {
+		"subtitle": "subtitles.silkworms.silkworm_hurt",
+		"sounds": [
+			{ "name": "silkworms:silkworm_ambient_3", "volume": 0.6, "pitch": 1.3 },
+			{ "name": "silkworms:silkworm_ambient_3", "volume": 0.6, "pitch": 1.15 }
+		]
+	},
+	"entity.silkworm.death": {
+		"subtitle": "subtitles.silkworms.silkworm_death",
+		"sounds": [
+			{ "name": "silkworms:silkworm_ambient_3", "volume": 0.6, "pitch": 0.75 }
+		]
+	},
+	"entity.silk_moth.hurt": {
+		"subtitle": "subtitles.silkworms.silk_moth_hurt",
+		"sounds": [
+			{ "name": "silkworms:silkworm_ambient_3", "volume": 0.6, "pitch": 0.8 },
+			{ "name": "silkworms:silkworm_ambient_3", "volume": 0.6, "pitch": 0.7 }
+		]
+	},
+	"entity.silk_moth.death": {
+		"subtitle": "subtitles.silkworms.silk_moth_death",
+		"sounds": [
+			{ "name": "silkworms:silkworm_ambient_3", "volume": 0.6, "pitch": 0.55 }
+		]
+	},
+	"entity.silk_moth.ambient": {
+		"subtitle": "subtitles.silkworms.silk_moth_ambient",
+		"sounds": [
+			{ "name": "silkworms:silkworm_ambient_1", "volume": 1.0, "pitch": 0.9 },
+			{ "name": "silkworms:silkworm_ambient_2", "volume": 1.0, "pitch": 0.85 },
+			{ "name": "silkworms:silkworm_ambient_3", "volume": 1.0, "pitch": 0.95 }
+		]
+	}
+}
