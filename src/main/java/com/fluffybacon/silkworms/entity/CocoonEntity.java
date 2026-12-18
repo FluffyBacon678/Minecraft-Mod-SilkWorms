@@ -1,5 +1,6 @@
 package com.fluffybacon.silkworms.entity;
 
+import com.fluffybacon.silkworms.SilkwormsBalance;
 import com.fluffybacon.silkworms.SilkwormsConfig;
 import com.fluffybacon.silkworms.registry.ModEntities;
 import net.minecraft.block.BlockState;
@@ -14,6 +15,8 @@ import net.minecraft.entity.mob.PathAwareEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
 import net.minecraft.util.math.BlockPos;
@@ -125,8 +128,19 @@ public class CocoonEntity extends PathAwareEntity {
 			return;
 		}
 		SilkMothEntity moth = new SilkMothEntity(ModEntities.SILK_MOTH, serverWorld);
-		moth.refreshPositionAndAngles(this.getX(), this.getY() + 0.2, this.getZ(), this.getYaw(), 0.0F);
-		serverWorld.spawnEntity(moth);
+		// Leave enough clearance for the new moth beneath the hanging support.
+		double lift = hanging ? 0.1 : 0.2;
+		moth.refreshPositionAndAngles(getX(), getY() + lift, getZ(), getYaw(), 0.0F);
+		if (!serverWorld.spawnEntity(moth)) {
+			growthTimer = 20;
+			return;
+		}
+		SilkwormsConfig config = SilkwormsConfig.get();
+		if (!isSilent() && config.mobSoundVolumePercent > 0) {
+			serverWorld.playSound(null, getBlockPos(), SoundEvents.ENTITY_CHICKEN_EGG,
+					config.independentSoundVolume ? SoundCategory.MASTER : SoundCategory.NEUTRAL,
+					SilkwormsBalance.COCOON_HATCH_VOLUME * config.soundVolume(), 0.9F + random.nextFloat() * 0.2F);
+		}
 		serverWorld.spawnParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.3, this.getZ(),
 				6, 0.15, 0.15, 0.15, 0.02);
 		this.discard(); // removed the same tick it hatches -> no duplicate moths
