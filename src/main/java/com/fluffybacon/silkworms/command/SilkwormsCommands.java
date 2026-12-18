@@ -1,15 +1,18 @@
 package com.fluffybacon.silkworms.command;
 
 import com.fluffybacon.silkworms.Silkworms;
+import com.fluffybacon.silkworms.SilkwormsConfig;
 import com.fluffybacon.silkworms.entity.CocoonEntity;
 import com.fluffybacon.silkworms.entity.SilkMothEntity;
 import com.fluffybacon.silkworms.entity.SilkwormEntity;
 import com.fluffybacon.silkworms.item.SilkwormBucketItem;
 import com.fluffybacon.silkworms.registry.ModItems;
+import com.fluffybacon.silkworms.registry.ModSounds;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.passive.AllayEntity;
@@ -45,6 +48,8 @@ public final class SilkwormsCommands {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
 				dispatcher.register(CommandManager.literal("silkworms")
 						.requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
+						.then(CommandManager.literal("testsound")
+								.executes(ctx -> testSound(ctx.getSource())))
 						.then(CommandManager.literal("safety_audit")
 								.executes(ctx -> safetyAudit(ctx.getSource())))
 						.then(CommandManager.literal("removal_check")
@@ -53,6 +58,23 @@ public final class SilkwormsCommands {
 								.executes(ctx -> prepareRemovalWarning(ctx.getSource()))
 								.then(CommandManager.literal("confirm")
 										.executes(ctx -> prepareRemovalConfirm(ctx.getSource()))))));
+	}
+
+	private static int testSound(ServerCommandSource source) {
+		ServerPlayerEntity player = source.getPlayer();
+		if (player == null) {
+			warn(source, "Run this as a player.");
+			return 0;
+		}
+		SilkwormsConfig config = SilkwormsConfig.get();
+		if (config.mobSoundVolumePercent == 0) {
+			warn(source, "Sound volume is set to 0%. Raise it before testing.");
+			return 0;
+		}
+		String channel = config.independentSoundVolume ? "Master" : "Friendly Creatures";
+		say(source, "Playing six worm and moth calls at " + config.mobSoundVolumePercent + "% on " + channel + ".");
+		ModSounds.testSounds(player);
+		return 1;
 	}
 
 	private static void say(ServerCommandSource source, String message) {
@@ -72,7 +94,8 @@ public final class SilkwormsCommands {
 		say(source, "Mod version: " + version + " | Minecraft: " + source.getServer().getVersion());
 		say(source, "Registered content: 3 entities (silkworm, cocoon, silk_moth), "
 				+ "4 items (3 spawn eggs, silkworm_bucket), 2 item data components.");
-		say(source, "No custom blocks, block entities, dimensions, mixins or networking.");
+		say(source, "Six sound events and a saddle screen with Fabric screen sync.");
+		say(source, "No custom blocks, block entities, dimensions or mixins.");
 		say(source, "Cleanup commands available: /silkworms removal_check, /silkworms prepare_removal.");
 		warn(source, "Removal should only ever be done after a full world backup.");
 		say(source, "Recommended removal path: backup -> /silkworms prepare_removal confirm "
@@ -90,6 +113,7 @@ public final class SilkwormsCommands {
 		int droppedModItems = 0;
 		for (ServerWorld world : server.getWorlds()) {
 			for (Entity entity : world.iterateEntities()) {
+				if (!entity.isAlive()) continue;
 				if (entity instanceof SilkwormEntity) {
 					worms++;
 				} else if (entity instanceof CocoonEntity) {
@@ -152,7 +176,7 @@ public final class SilkwormsCommands {
 				snapshot.add(entity);
 			}
 			for (Entity entity : snapshot) {
-				if (entity.isRemoved()) {
+				if (!entity.isAlive()) {
 					continue;
 				}
 				if (entity instanceof SilkMothEntity moth) {
@@ -207,7 +231,6 @@ public final class SilkwormsCommands {
 		if (allay == null) {
 			return false;
 		}
-		moth.removeAllPassengers();
 		allay.refreshPositionAndAngles(moth.getX(), moth.getY(), moth.getZ(), moth.getYaw(), 0.0F);
 		if (moth.getCustomName() != null) {
 			allay.setCustomName(moth.getCustomName());
@@ -217,6 +240,11 @@ public final class SilkwormsCommands {
 		allay.addCommandTag(TAG_CLEANUP);
 		if (!world.spawnEntity(allay)) {
 			return false;
+		}
+		moth.removeAllPassengers();
+		if (moth.hasSaddleEquipped()) {
+			moth.dropStack(world, moth.getEquippedStack(EquipmentSlot.SADDLE));
+			moth.equipStack(EquipmentSlot.SADDLE, ItemStack.EMPTY);
 		}
 		moth.discard();
 		return true;
