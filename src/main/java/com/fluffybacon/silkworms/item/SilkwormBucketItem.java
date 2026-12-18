@@ -5,7 +5,11 @@ import com.fluffybacon.silkworms.entity.SilkwormEntity;
 import com.fluffybacon.silkworms.entity.SilkwormVariant;
 import com.fluffybacon.silkworms.registry.ModComponents;
 import com.fluffybacon.silkworms.registry.ModEntities;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.CustomModelDataComponent;
 import net.minecraft.component.type.TooltipDisplayComponent;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -62,6 +66,24 @@ public class SilkwormBucketItem extends Item {
 				1, SilkwormsBalance.SILKWORM_BUCKET_CAPACITY);
 	}
 
+	/** Float zero selects the bucket art. Preserve any other custom model data. */
+	public static void applyVisualCount(ItemStack stack) {
+		float count = getCount(stack);
+		var data = stack.getOrDefault(DataComponentTypes.CUSTOM_MODEL_DATA, CustomModelDataComponent.DEFAULT);
+		if (!data.floats().isEmpty() && data.floats().getFirst() == count) return;
+		List<Float> floats = new ArrayList<>(data.floats());
+		if (floats.isEmpty()) floats.add(count);
+		else floats.set(0, count);
+		stack.set(DataComponentTypes.CUSTOM_MODEL_DATA,
+				new CustomModelDataComponent(List.copyOf(floats), data.flags(), data.strings(), data.colors()));
+	}
+
+	@Override
+	public void inventoryTick(ItemStack stack, ServerWorld world, Entity entity, EquipmentSlot slot) {
+		super.inventoryTick(stack, world, entity, slot);
+		applyVisualCount(stack);
+	}
+
 	@Override
 	public ActionResult useOnBlock(ItemUsageContext context) {
 		World world = context.getWorld();
@@ -81,11 +103,16 @@ public class SilkwormBucketItem extends Item {
 		}
 
 		BlockPos releasePos = context.getBlockPos().offset(context.getSide());
+		if (world.isOutOfHeightLimit(releasePos) || !world.getWorldBorder().contains(releasePos)) {
+			return ActionResult.FAIL;
+		}
 		SilkwormEntity worm = new SilkwormEntity(ModEntities.SILKWORM, serverWorld);
 		worm.refreshPositionAndAngles(releasePos.getX() + 0.5, releasePos.getY(),
 				releasePos.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F);
 		worm.setVariant(released);
-		serverWorld.spawnEntity(worm);
+		if (!world.isSpaceEmpty(worm, worm.getBoundingBox()) || !serverWorld.spawnEntity(worm)) {
+			return ActionResult.FAIL;
+		}
 		world.playSound(null, releasePos, SoundEvents.ITEM_BUCKET_EMPTY_FISH, SoundCategory.NEUTRAL, 1.0F, 1.0F);
 
 		PlayerEntity player = context.getPlayer();
@@ -99,6 +126,7 @@ public class SilkwormBucketItem extends Item {
 				if (!getVariantIds(stack).isEmpty()) {
 					updated.set(ModComponents.SILKWORM_VARIANTS, List.copyOf(ids));
 				}
+				applyVisualCount(updated);
 				setStack(player, context, updated);
 			}
 		}
