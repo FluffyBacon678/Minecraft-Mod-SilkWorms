@@ -1,29 +1,37 @@
 package com.fluffybacon.silkworms.client.model;
 
+import com.fluffybacon.silkworms.client.render.SilkMothEntityRenderState;
 import net.minecraft.client.model.ModelData;
 import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.model.ModelPartBuilder;
 import net.minecraft.client.model.ModelPartData;
 import net.minecraft.client.model.ModelTransform;
 import net.minecraft.client.model.TexturedModelData;
+import net.minecraft.util.math.MathHelper;
 
-/**
- * The refined ("royal") silk moth — additive, summon-only sibling of the
- * classic model. Body, head, legs and saddle keep the classic geometry and
- * UVs (same part names, so the inherited wing flap + harness toggle just
- * work). Refined-only touches, all with UVs in the texture's empty lower half
- * (y &ge; 32) so the shared upper-half regions are never disturbed:
- * <ul>
- *   <li>broader, gently swept wings (fore 10x7, hind 8x6);</li>
- *   <li>fuller 3x5 feather antennae;</li>
- *   <li>the head pulled flush to the thorax (was a 1-unit gap) plus a small
- *       fluffy collar so the neck reads as intentional, not floating.</li>
- * </ul>
- * Hitbox, rider seat, harness placement and entity scale are all unchanged.
- */
+/** Previous adult, retained only for the side-by-side comparison. */
 public class SilkMothRefinedModel extends SilkMothEntityModel {
+	private final ModelPart rightWing;
+	private final ModelPart leftWing;
+
 	public SilkMothRefinedModel(ModelPart root) {
 		super(root);
+		rightWing = root.getChild("right_wing");
+		leftWing = root.getChild("left_wing");
+	}
+
+	@Override
+	public void setAngles(SilkMothEntityRenderState state) {
+		super.setAngles(state);
+		float flap = MathHelper.cos(state.age * 0.7F) * 0.45F - 0.15F;
+		rightWing.roll = -flap;
+		leftWing.roll = flap;
+	}
+
+	private static ModelPartBuilder wing(boolean mirror) {
+		ModelPartBuilder part = ModelPartBuilder.create().mirrored(mirror);
+		sheet(part.uv(0, 32), mirror ? 0 : -10, 0, -3.5F, 10, 7);
+		return sheet(part.uv(0, 40), mirror ? 0 : -8, 0.3F, 1.5F, 8, 6);
 	}
 
 	public static TexturedModelData getTexturedModelData() {
@@ -55,22 +63,16 @@ public class SilkMothRefinedModel extends SilkMothEntityModel {
 				ModelTransform.origin(0.0F, 21.5F, -0.5F));
 		// Fuller feather antennae (3x5), moved back 1 with the head.
 		root.addChild("right_antenna",
-				ModelPartBuilder.create().uv(24, 40).cuboid(-1.5F, 0.0F, -5.0F, 3.0F, 0.0F, 5.0F),
+				sheet(ModelPartBuilder.create().uv(24, 40), -1.5F, 0, -5, 3, 5),
 				ModelTransform.of(-0.8F, 18.3F, -3.0F, -1.05F, 0.0F, -0.15F));
 		root.addChild("left_antenna",
-				ModelPartBuilder.create().mirrored().uv(24, 40).cuboid(-1.5F, 0.0F, -5.0F, 3.0F, 0.0F, 5.0F),
+				sheet(ModelPartBuilder.create().mirrored().uv(24, 40), -1.5F, 0, -5, 3, 5),
 				ModelTransform.of(0.8F, 18.3F, -3.0F, -1.05F, 0.0F, 0.15F));
 		// Broader, gently swept wings: fore 10x7, hind 8x6. The static yaw
 		// sweep survives the flap (setAngles only writes roll).
-		root.addChild("right_wing",
-				ModelPartBuilder.create()
-						.uv(0, 32).cuboid(-10.0F, 0.0F, -3.5F, 10.0F, 0.0F, 7.0F)
-						.uv(0, 40).cuboid(-8.0F, 0.3F, 1.5F, 8.0F, 0.0F, 6.0F),
+		root.addChild("right_wing", wing(false),
 				ModelTransform.of(-1.5F, 19.3F, -0.5F, 0.0F, 0.20F, 0.0F));
-		root.addChild("left_wing",
-				ModelPartBuilder.create().mirrored()
-						.uv(0, 32).cuboid(0.0F, 0.0F, -3.5F, 10.0F, 0.0F, 7.0F)
-						.uv(0, 40).cuboid(0.0F, 0.3F, 1.5F, 8.0F, 0.0F, 6.0F),
+		root.addChild("left_wing", wing(true),
 				ModelTransform.of(1.5F, 19.3F, -0.5F, 0.0F, -0.20F, 0.0F));
 		// Harness — identical geometry and UVs to the classic saddle.
 		root.addChild("saddle",
