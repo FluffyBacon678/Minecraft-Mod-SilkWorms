@@ -1,6 +1,41 @@
 {
 	"model": {
-		"type": "minecraft:model",
-		"model": "silkworms:item/silkworm_bucket"
+		"type": "minecraft:range_dispatch",
+		"property": "minecraft:custom_model_data",
+		"index": 0,
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "silkworms:item/silkworm_bucket_1"
+		},
+		"entries": [
+			{
+				"threshold": 2.0,
+				"model": {
+					"type": "minecraft:model",
+					"model": "silkworms:item/silkworm_bucket_2"
+				}
+			},
+			{
+				"threshold": 3.0,
+				"model": {
+					"type": "minecraft:model",
+					"model": "silkworms:item/silkworm_bucket_3"
+				}
+			},
+			{
+				"threshold": 4.0,
+				"model": {
+					"type": "minecraft:model",
+					"model": "silkworms:item/silkworm_bucket_4"
+				}
+			},
+			{
+				"threshold": 5.0,
+				"model": {
+					"type": "minecraft:model",
+					"model": "silkworms:item/silkworm_bucket_5"
+				}
+			}
+		]
 	}
 }
