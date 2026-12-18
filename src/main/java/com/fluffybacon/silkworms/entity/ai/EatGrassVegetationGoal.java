@@ -92,9 +92,11 @@ public class EatGrassVegetationGoal extends Goal {
 	}
 
 	private void eatTargetPlant() {
-		if (this.world instanceof ServerWorld && isEdibleVegetation(this.world.getBlockState(this.target))) {
-			// Break ONLY the plant block. The ground block below is never touched.
-			this.world.breakBlock(this.target, false);
+		// The rule, plant or worm's hunger may have changed during the nibble.
+		if (this.world instanceof ServerWorld server && this.worm.isReadyToEat()
+				&& server.getGameRules().getValue(GameRules.DO_MOB_GRIEFING)
+				&& isEdibleVegetation(server.getBlockState(this.target))
+				&& server.breakBlock(this.target, false)) {
 			this.worm.onAtePlant();
 		}
 		this.target = null;
