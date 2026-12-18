@@ -13,8 +13,28 @@ Silkworms adds **persistent entities, items, and item data**:
 | Item data components | `silkworms:silkworm_count`, `silkworms:silkworm_variants` |
 | Config file | `config/silkworms.json` (plain JSON, harmless if left behind) |
 
-There are **no custom blocks, block entities, dimensions, world data, mixins,
-access wideners, or networking** — the save-surface is exactly the table above.
+Moths store a **vanilla saddle** in their equipment. The `silkworms:moth_saddle`
+screen uses Fabric's screen API to identify the moth and show its equipment.
+There are no custom blocks, block entities, dimensions, world data, mixins
+or access wideners.
+
+### Upgrading from 0.10 or earlier v2 betas
+
+Make a backup and use the same v2 build on the client and server. Early v2
+pets with a 12-point base health limit get the 16-point limit from 0.10.
+Their current health stays the same. Existing bucket colours and counts work
+with the five bucket icons. A full worm saves its search timer as `SeekTicks`
+and looks for a fresh ceiling when loaded. Old saves start that clock at zero.
+
+Existing sound and trail settings are read from `config/silkworms.json`.
+Unknown fields are preserved. If the file is malformed, defaults apply for
+the session and the mod leaves the original file alone. Fix it and restart
+before saving changes through Mod Menu.
+
+Existing saddle equipment takes priority. For a tamed moth with an empty
+slot, v0.10.0's `HasSaddle: true` restores one vanilla saddle. A false or
+missing flag leaves the slot empty, even on older tamed moths. Saving writes
+the current `HasSaddle` value and `SaddleMigrated: true`.
 
 ## Registry stability rules (save-file API)
 
@@ -42,14 +62,15 @@ before you uninstall.
 
 ## Safe removal steps
 
-1. **Back up the world.** Really.
+1. **Back up the world.**
 2. Start the world/server **with Silkworms still installed**.
-3. Run `/silkworms removal_check` (dry run — counts content, changes nothing).
-4. Run `/silkworms prepare_removal confirm`.
-5. Visit/load any important areas where moths, cocoons or worms live, and
-   repeat steps 3–4 there.
-6. Move mod items out of placed chests into your inventory first — placed
-   containers are **not** scanned (see limitations).
+3. Move mod items from placed containers into your inventory. Cleanup
+   skips placed containers.
+4. Run `/silkworms removal_check` (dry run — counts content, changes nothing).
+5. Run `/silkworms prepare_removal confirm` and collect dropped saddles at
+   the converted moths' positions.
+6. Visit important areas where moths, cocoons or worms live and repeat
+   steps 3–5 there.
 7. Save and stop the world/server.
 8. Remove the Silkworms jar.
 9. Reopen the world.
@@ -67,9 +88,10 @@ before you uninstall.
 
 ### Allay conversion note — read this
 
-The Allay is a **vanilla-safe friendly stand-in, not the same pet**. It keeps
-the position and name of your tamed moth. It does **not** keep riding, the
-harness, the 2× size, color variants, combat assistance, or owner behavior.
+The Allay keeps the moth's position and name. It loses the moth's size,
+colour variants, riding, combat assistance and owner behaviour. Each
+successful conversion drops the equipped saddle, if any. If the Allay fails
+to spawn, the moth keeps its saddle.
 
 ### Loaded chunk limitation
 
@@ -86,7 +108,7 @@ chest when you run cleanup.
 Tested honestly on a copied world:
 
 - All silkworms, cocoons and silk moths — **including tamed pet moths** — are
-  silently discarded by Minecraft as chunks load. They are gone permanently.
+  silently discarded by Minecraft as chunks load. Equipped saddles are lost too.
 - Silkworm buckets (including stored worms) and spawn eggs vanish from
   inventories and containers as they load.
 - **No crash or world corruption is expected**: the mod has no custom blocks or
@@ -99,9 +121,11 @@ Tested honestly on a copied world:
 removal (all default `true`):
 
 - `naturalSilkwormSpawning` (needs restart)
-- `enableSilkwormGrowth` — worms stop pupating/growing from feeding
+- `enableSilkwormGrowth` — adults stop gaining cocoon progress and pupating.
+  Baby worms can still grow up.
 - `enableCocoonHatching` — cocoon timers pause
-- `enableMothTaming` — cherry leaves stop taming (tamed moths still heal)
+- `enableMothTaming` — cherry leaves stop taming wild moths. Existing pets
+  can still heal and breed.
 - `enableMothRiding` — mounting disabled
 
 Cleanup commands are always available regardless of these toggles.
@@ -117,5 +141,6 @@ Cleanup commands are always available regardless of these toggles.
 - Commands are server-side only (registered via Fabric's command API,
   operator permission level 2+).
 - Mod Menu is optional (`suggests`); its absence is safe.
-- Dependencies: Fabric Loader ≥ 0.16.0, Fabric API, Minecraft ~1.21.11, Java 21.
-- No known conflicts with other mods; none are declared, on purpose.
+- Use Minecraft 1.21.11, Java 21, Fabric Loader and a matching Fabric API.
+  Fabric API 0.141.3 and 0.141.6 require Loader 0.17.3 or newer. The
+  project builds against Loader 0.19.3.
